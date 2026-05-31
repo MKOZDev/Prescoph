@@ -105,6 +105,7 @@ export default async function RootLayout({ children }) {
 
   return (
     <html
+      lang="en"
       className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col max-w-[1920px] mx-auto">
