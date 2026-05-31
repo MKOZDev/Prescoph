@@ -1,8 +1,12 @@
+/* src/app/globals.css */
 @import "tailwindcss";
+@source "../src";
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --color-main: #001c71;
+  --color-secondary: #0195f7;
+  --color-text: #1a2b4a;
 }
 
 @theme inline {
@@ -10,17 +14,50 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-serif: var(--font-instrument-serif);
+  --color-main: var(--color-main);
+  --color-secondary: var(--color-secondary);
+  --color-text: var(--color-text);
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-main);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+main {
+  flex: 1;
+}
+h1 {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  line-height: 1.02;
+  font-size: var(--text-7xl);
+  font-weight: 500;
+}
+h1 em {
+  font-weight: 400;
+  font-style: italic;
+  font-family: var(--font-serif);
+  letter-spacing: -0.1px;
+}
+h2 {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  line-height: 1.02;
+  font-size: var(--text-5xl);
+  font-weight: 500;
+}
+h3 {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  line-height: 1.02;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+@media (max-width: 640px) {
+  h1 {
+    font-size: var(--text-5xl);
+  }
+  h2 {
+    font-size: var(--text-3xl);
+  }
 }
