@@ -50,7 +50,7 @@ export default async function WorkWithUsPage() {
         title={page?.ctaBanner?.ctabannertitle}
         description={page?.ctaBanner?.ctabannerdescription}
         cta2Label={page?.ctaBanner?.ctabannercta2label}
-        cta2Url="/for-financial-institutions/contact"
+        cta2Url="/for-financial-institutions/contact-acquisitions-team"
       />
     </main>
   );
