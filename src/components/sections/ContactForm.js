@@ -71,72 +71,78 @@ export default function ContactForm({
   }
 
   const isIndividual = formType === "individual";
+  const isGeneral = formType === "general";
 
-  const contactItems = isIndividual
-    ? [
-        {
-          icon: Mail,
-          label: "Customer support email",
-          value: contactData?.contactemail,
-        },
-        {
-          icon: Phone,
-          label: "Customer hotline",
-          value: contactData?.contactphone,
-        },
-        {
-          icon: MapPin,
-          label: "Office address",
-          value: contactData?.contactaddress,
-        },
-        {
-          icon: Clock,
-          label: "Office hours",
-          value: contactData?.contacthours,
-        },
-      ]
-    : [
-        {
-          icon: Mail,
-          label: "Customer support email",
-          value: contactData?.contactemail,
-        },
-        {
-          icon: Phone,
-          label: "Customer hotline",
-          value: contactData?.contactphone,
-        },
-        {
-          icon: MapPin,
-          label: "Office address",
-          value: contactData?.contactaddress,
-        },
-        {
-          icon: Clock,
-          label: "Office hours",
-          value: contactData?.contacthours,
-        },
-        {
-          icon: Mail,
-          label: "Acquisitions email",
-          value: contactData?.acquisitionsemail,
-        },
-        {
-          icon: Phone,
-          label: "Business inquiry contact",
-          value: contactData?.businesscontact,
-        },
-      ];
+  const contactItems =
+    isIndividual || isGeneral
+      ? [
+          {
+            icon: Mail,
+            label: "Customer support email",
+            value: contactData?.contactemail,
+          },
+          {
+            icon: Phone,
+            label: "Customer hotline",
+            value: contactData?.contactphone,
+          },
+          {
+            icon: MapPin,
+            label: "Office address",
+            value: contactData?.contactaddress,
+          },
+          {
+            icon: Clock,
+            label: "Office hours",
+            value: contactData?.contacthours,
+          },
+        ]
+      : [
+          {
+            icon: Mail,
+            label: "Customer support email",
+            value: contactData?.contactemail,
+          },
+          {
+            icon: Phone,
+            label: "Customer hotline",
+            value: contactData?.contactphone,
+          },
+          {
+            icon: MapPin,
+            label: "Office address",
+            value: contactData?.contactaddress,
+          },
+          {
+            icon: Clock,
+            label: "Office hours",
+            value: contactData?.contacthours,
+          },
+          {
+            icon: Mail,
+            label: "Acquisitions email",
+            value: contactData?.acquisitionsemail,
+          },
+          {
+            icon: Phone,
+            label: "Business inquiry contact",
+            value: contactData?.businesscontact,
+          },
+        ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6">
+    <div
+      className={`grid grid-cols-1 gap-6 ${!isGeneral ? "lg:grid-cols-[1fr_380px]" : ""}`}
+    >
       <div className="bg-white border border-text/15 rounded-2xl p-8 max-sm:p-5">
-        <div className="flex flex-col gap-1 mb-6">
-          <h2>{contactData?.formtitle}</h2>
-          <p className="text-sm text-text mt-2">
-            {contactData?.formdescription}
-          </p>
-        </div>
+        {!isGeneral && (
+          <div className="flex flex-col gap-1 mb-6">
+            <h2>{contactData?.formtitle}</h2>
+            <p className="text-sm text-text mt-2">
+              {contactData?.formdescription}
+            </p>
+          </div>
+        )}
 
         {status === "success" ? (
           <div className="flex flex-col gap-3 items-center justify-center py-16 text-center">
@@ -152,7 +158,31 @@ export default function ContactForm({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-            {isIndividual ? (
+            {isGeneral ? (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <InputField
+                    label="Full name"
+                    name="fullName"
+                    placeholder="Your full name"
+                    required
+                  />
+                  <InputField
+                    label="Email address"
+                    name="email"
+                    type="email"
+                    placeholder="name@example.com"
+                    required
+                  />
+                </div>
+                <InputField
+                  label="Subject"
+                  name="subject"
+                  placeholder="What is your enquiry about?"
+                  required
+                />
+              </>
+            ) : isIndividual ? (
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <InputField
@@ -252,7 +282,8 @@ export default function ContactForm({
                 htmlFor="consent"
                 className="text-sm text-text leading-relaxed"
               >
-                {contactData?.formconsenttext}{" "}
+                I consent to Presco Philippines processing the data above for
+                the purpose of responding to my inquiry, in line with the{" "}
                 <Link
                   href="/privacy-notice"
                   className="text-secondary hover:underline"
@@ -304,49 +335,51 @@ export default function ContactForm({
         )}
       </div>
 
-      <div className="flex flex-col gap-4">
-        <div className="bg-[#f7f9fc] border border-text/5 rounded-2xl p-6 flex flex-col gap-5">
-          {contactData?.contactdetailstitle && (
-            <span className="text-xs font-semibold tracking-widest uppercase text-text">
-              {contactData.contactdetailstitle}
-            </span>
-          )}
-          {contactItems.map((item, index) => {
-            const Icon = item.icon;
-            if (!item.value) return null;
-            return (
-              <div key={index} className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-white border border-text/15 flex items-center justify-center shrink-0 mt-0.5">
-                  <Icon
-                    size={15}
-                    className="text-secondary"
-                    strokeWidth={1.5}
-                  />
+      {!isGeneral && (
+        <div className="flex flex-col gap-4">
+          <div className="bg-[#f7f9fc] border border-text/5 rounded-2xl p-6 flex flex-col gap-5">
+            {contactData?.contactdetailstitle && (
+              <span className="text-xs font-semibold tracking-widest uppercase text-text">
+                {contactData.contactdetailstitle}
+              </span>
+            )}
+            {contactItems.map((item, index) => {
+              const Icon = item.icon;
+              if (!item.value) return null;
+              return (
+                <div key={index} className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-white border border-text/15 flex items-center justify-center shrink-0 mt-0.5">
+                    <Icon
+                      size={15}
+                      className="text-secondary"
+                      strokeWidth={1.5}
+                    />
+                  </div>
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-xs text-text">{item.label}</span>
+                    <span className="text-sm font-medium text-main">
+                      {item.value}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-xs text-text">{item.label}</span>
-                  <span className="text-sm font-medium text-main">
-                    {item.value}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {contactData?.contactsecuritynote && (
-          <div className="bg-[#f7f9fc] border border-secondary/30 rounded-xl p-4 flex items-start gap-3">
-            <ShieldCheck
-              size={16}
-              className="text-secondary shrink-0 mt-0.5"
-              strokeWidth={1.5}
-            />
-            <p className="text-xs text-text leading-relaxed">
-              {contactData.contactsecuritynote}
-            </p>
+              );
+            })}
           </div>
-        )}
-      </div>
+
+          {contactData?.contactsecuritynote && (
+            <div className="bg-[#f7f9fc] border border-secondary/30 rounded-xl p-4 flex items-start gap-3">
+              <ShieldCheck
+                size={16}
+                className="text-secondary shrink-0 mt-0.5"
+                strokeWidth={1.5}
+              />
+              <p className="text-xs text-text leading-relaxed">
+                {contactData.contactsecuritynote}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

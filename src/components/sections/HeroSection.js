@@ -2,21 +2,10 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { ShieldCheck, Globe, Scale, Handshake } from "lucide-react";
 import Wrapper from "./layout/Wrapper";
 import Button from "../ui/Button";
 import HeroBg from "../ui/HeroBg";
-
-export function formatTitle(title) {
-  const words = title.split(" ");
-  const regular = words.slice(0, -2).join(" ");
-  const italic = words.slice(-2).join(" ");
-
-  return (
-    <>
-      {regular} <em>{italic}</em>
-    </>
-  );
-}
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -25,6 +14,13 @@ const fadeUp = {
     y: 0,
     transition: { duration: 0.5, ease: "easeOut", delay },
   }),
+};
+
+const TRUST_BAR_ICONS = {
+  "NPC Registered": ShieldCheck,
+  "European Expertise": Globe,
+  "Responsible Recovery": Scale,
+  "Customer-Focused Solutions": Handshake,
 };
 
 export default function HeroSection({ hero, trustBar, image }) {
@@ -59,7 +55,7 @@ export default function HeroSection({ hero, trustBar, image }) {
           variants={fadeUp}
           custom={0.1}
         >
-          {formatTitle(hero.herotitle)}
+          {hero.herotitle}
         </motion.h1>
 
         <motion.p
@@ -86,7 +82,7 @@ export default function HeroSection({ hero, trustBar, image }) {
           />
           <Button
             label={hero.herocta2label}
-            href="/for-financial-institutions/work-with-us"
+            href="/for-financial-institutions/why-partner-with-us"
             variant="secondary"
           />
         </motion.div>
@@ -98,21 +94,23 @@ export default function HeroSection({ hero, trustBar, image }) {
           variants={fadeUp}
           custom={0.4}
         >
-          {trustBar.map((item) => (
-            <div className="flex items-center gap-2" key={item.id}>
-              <div className="w-[26px] h-[26px] rounded bg-secondary/10 flex items-center justify-center">
-                {item.featuredImage?.node && (
-                  <Image
-                    src={item.featuredImage.node.sourceUrl}
-                    alt={item.featuredImage.node.altText || item.title}
-                    width={item.featuredImage.node.mediaDetails.width}
-                    height={item.featuredImage.node.mediaDetails.height}
-                  />
-                )}
+          {trustBar.map((item) => {
+            const Icon = TRUST_BAR_ICONS[item.title];
+            return (
+              <div className="flex items-center gap-2" key={item.id}>
+                <div className="w-[26px] h-[26px] rounded bg-secondary/10 flex items-center justify-center">
+                  {Icon && (
+                    <Icon
+                      size={15}
+                      className="text-secondary"
+                      strokeWidth={1.75}
+                    />
+                  )}
+                </div>
+                <span className="text-text/80 text-sm">{item.title}</span>
               </div>
-              <span className="text-text/80 text-sm">{item.title}</span>
-            </div>
-          ))}
+            );
+          })}
         </motion.div>
       </Wrapper>
     </section>

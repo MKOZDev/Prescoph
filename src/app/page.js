@@ -1,15 +1,27 @@
-import ContactedSection from "@/components/sections/ContactedSection";
+import ContactCards from "@/components/sections/ContactCards";
+import CreateValue from "@/components/sections/CreateValue";
+import HeritageSection from "@/components/sections/HeritageSection";
 import HeroSection from "@/components/sections/HeroSection";
-import PortfoliosSection from "@/components/sections/PortfolioSection";
-import WhereDoYouFit from "@/components/sections/WhereDoYouFit";
+import Wrapper from "@/components/sections/layout/Wrapper";
 import WhyPresco from "@/components/sections/WhyPresco";
-import { getHomePageData, getWhyPrescoItems } from "@/lib/wordpress";
+import {
+  getHomePageData,
+  getContactMainPage,
+  getWhyPrescoItems,
+  getCreateValueItems,
+} from "@/lib/wordpress";
 
 export default async function Home() {
-  const [{ page, trustBar }, whyPrescoItems] = await Promise.all([
-    getHomePageData(),
-    getWhyPrescoItems(),
-  ]);
+  const [homeData, whyPrescoItems, createValueItems, contactData] =
+    await Promise.all([
+      getHomePageData(),
+      getWhyPrescoItems(),
+      getCreateValueItems(),
+      getContactMainPage(),
+    ]);
+
+  const { page, trustBar } = homeData;
+  const d = contactData?.contactPageMain;
 
   return (
     <main>
@@ -18,10 +30,17 @@ export default async function Home() {
         trustBar={trustBar}
         image={page.featuredImage?.node}
       />
-      <WhereDoYouFit data={page.whereDoYouFit} />
       <WhyPresco data={page.whyPresco} items={whyPrescoItems} />
-      <PortfoliosSection data={page.portfoliosSection}></PortfoliosSection>
-      <ContactedSection data={page.contactedSection} />
+      <CreateValue
+        data={page.createValue}
+        items={createValueItems}
+      ></CreateValue>
+      <HeritageSection data={page?.heritageSection}></HeritageSection>
+      <section className="pb-16 max-sm:pb-10">
+        <Wrapper>
+          <ContactCards data={d} />
+        </Wrapper>
+      </section>
     </main>
   );
 }

@@ -121,7 +121,7 @@ export default function ContactCards({ data }) {
         cta1Label={data.acquisitionscta1label}
         cta1Url="/for-financial-institutions/contact-acquisitions-team"
         cta2Label={data.acquisitionscta2label}
-        cta2Url="/for-financial-institutions/work-with-us"
+        cta2Url="/for-financial-institutions/why-partner-with-us"
         dark
       />
     </div>

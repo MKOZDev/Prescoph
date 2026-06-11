@@ -22,7 +22,7 @@ export default async function PrivacyConsumerRightsPage() {
         description={page?.pageHero?.pageherodescription}
       />
       <section className="pb-16 max-sm:pb-10">
-        <Wrapper className="!max-w-4xl">
+        <Wrapper>
           <PrivacyRightsList items={items} />
         </Wrapper>
       </section>

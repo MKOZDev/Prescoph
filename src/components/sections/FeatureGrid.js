@@ -1,34 +1,5 @@
-import {
-  Globe,
-  Users,
-  Shield,
-  MessageCircle,
-  RefreshCw,
-  Link2,
-  Lock,
-  Scale,
-  Loader,
-  CheckCircle,
-  FileText,
-  Handshake,
-  BarChart2,
-} from "lucide-react";
-
-const iconMap = {
-  globe: Globe,
-  users: Users,
-  shield: Shield,
-  message: MessageCircle,
-  refresh: RefreshCw,
-  link: Link2,
-  lock: Lock,
-  scale: Scale,
-  loader: Loader,
-  check: CheckCircle,
-  file: FileText,
-  handshake: Handshake,
-  chart: BarChart2,
-};
+import { iconMap } from "@/lib/icons";
+import { Globe } from "lucide-react";
 
 export default function FeatureGrid({ items, cols = 3, variant = "light" }) {
   if (!items?.length) return null;
@@ -41,10 +12,7 @@ export default function FeatureGrid({ items, cols = 3, variant = "light" }) {
       5: "sm:grid-cols-2 lg:grid-cols-5",
     }[cols] ?? "sm:grid-cols-2 lg:grid-cols-3";
 
-  const isDark = variant === "dark";
-  const isSteps = variant === "steps";
-
-  if (isDark) {
+  if (variant === "dark") {
     return (
       <div className={`grid grid-cols-1 gap-4 ${colClass}`}>
         {items.map((item, index) => {
@@ -67,6 +35,7 @@ export default function FeatureGrid({ items, cols = 3, variant = "light" }) {
       </div>
     );
   }
+
   if (variant === "steps") {
     return (
       <div className={`grid grid-cols-1 gap-4 ${colClass}`}>
@@ -93,6 +62,7 @@ export default function FeatureGrid({ items, cols = 3, variant = "light" }) {
       </div>
     );
   }
+
   return (
     <div
       className={`grid grid-cols-1 gap-[1px] ${colClass} bg-text/5 border border-text/5 rounded-2xl overflow-hidden`}

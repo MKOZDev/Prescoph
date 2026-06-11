@@ -111,23 +111,15 @@ export async function getHomePageData() {
         title
         heroSection { herotitle herodescription herocta1label herocta2label }
         featuredImage { node { sourceUrl altText mediaDetails { width height } } }
-        whereDoYouFit {
-          sectiontitle sectionsubtitle
-          card1eyebrow card1title card1description card1stat card1statlabel card1cta1label card1cta2label
-          card2eyebrow card2title card2description card2stat card2statlabel card2cta1label card2cta2label
-        }
         whyPresco { whytitle whysubtitle whydescription }
-        portfoliosSection { portfolioeyebrow portfoliotitle portfolioctalabel portfolioitem1 portfolioitem2 portfolioitem3 portfolioitem4 portfolioitem5 }
-        contactedSection {
-          contactedeyebrow contactedtitle contacteddescription contactedcta1label contactedcta2label
-          step1number step1title verifytext discussnumber discusstitle discusstext agreenumber agreetitle agreetext
-        }
+        createValue { createValueSubtitle createValueTitle createValueText }
         footerSection {
           footerdescription footertagline
           footerlogo { node { sourceUrl altText mediaDetails { width height } } }
         }
+        heritageSection { label heading badgeYear badgeText lead content link }
       }
-      allTrustBar(first: 10) {
+      allTrustBar(first: 10, where: { orderby: { field: MENU_ORDER, order: ASC } }) {
         nodes { id title featuredImage { node { sourceUrl altText mediaDetails { width height } } } }
       }
     }
@@ -139,7 +131,13 @@ export async function getHomePageData() {
 // PAGES
 // ---------------------------------------------------------------------------
 export const getHowCanWeHelpPage = () =>
-  getPage("/for-individual-customers/how-can-we-help/", CTA_BANNER);
+  getPage(
+    "/for-individual-customers/how-can-we-help/",
+    `
+    ourCommitment { title text subtitle }
+    ${CTA_BANNER}
+  `,
+  );
 
 export const getIndividualContactPage = () =>
   getPage(
@@ -155,19 +153,11 @@ export const getPrivacyConsumerRightsPage = () =>
 
 export const getPortfolioAcquisitionPage = () =>
   getPage("/for-financial-institutions/portfolio-acquisition/", CTA_BANNER);
+export const getPortfolioServicingPage = () =>
+  getPage("/for-financial-institutions/portfolio-servicing/");
 
-export const getComplianceDataSecurityPage = () =>
-  getPage("/for-financial-institutions/compliance-data-security/");
-
-export async function getWorkWithUsPage() {
-  return getPage(
-    "/for-financial-institutions/work-with-us/",
-    `
-    workWithUs { walletsectioneyebrow walletsectiontitle itemeyebrow itemtitle }
-    ${CTA_BANNER}
-  `,
-  );
-}
+export const getWhyPartnerWithUsPage = () =>
+  getPage("/for-financial-institutions/why-partner-with-us/");
 
 export async function getAcquisitionsContactPage() {
   return getPage(
@@ -183,6 +173,7 @@ export async function getAboutUsPage() {
     "/about-us/",
     `
     aboutUs { historyeyebrow historytitle valueseyebrow valuestitle }
+    leadershipsection { label heading }
   `,
   );
 }
@@ -204,9 +195,13 @@ export async function getContactMainPage() {
 // CPT
 // ---------------------------------------------------------------------------
 export const getTrustBarItems = () =>
-  fetchWP(`query { allTrustBar(first: 10) { nodes { id title } } }`).then(
-    (d) => d?.allTrustBar?.nodes ?? [],
-  );
+  fetchWP(`
+    query {
+      allTrustBar(first: 10, where: { orderby: { field: MENU_ORDER, order: ASC } }) {
+        nodes { id title }
+      }
+    }
+  `).then((d) => d?.allTrustBar?.nodes ?? []);
 
 export const getWhyPrescoItems = () =>
   getCPT(
@@ -263,18 +258,6 @@ export const getWalletTypes = () =>
     }),
   );
 
-export const getWorkWithUsItems = () =>
-  getCPT(
-    "workWithUsItems",
-    `workWithUsItemFields { workwithusitemtext workwithusitemicon }`,
-    (item) => ({
-      id: item.id,
-      title: item.title,
-      text: item.workWithUsItemFields?.workwithusitemtext ?? "",
-      icon: item.workWithUsItemFields?.workwithusitemicon ?? "globe",
-    }),
-  );
-
 export const getPortfolioItems = () =>
   getCPT(
     "portfolioItems",
@@ -322,7 +305,60 @@ export const getValueItems = () =>
       icon: item.valueItemFields?.valueitemicon ?? "globe",
     }),
   );
+export const getCreateValueItems = () =>
+  getCPT(
+    "createValueItems",
+    `createValueItemsField { createtext createicon }`,
+    (item) => ({
+      id: item.id,
+      title: item.title,
+      text: item.createValueItemsField?.createtext ?? "",
+      icon: item.createValueItemsField?.createicon ?? "globe",
+    }),
+  );
+export const getCommitmentItems = () =>
+  getCPT("commitmentItems", "", (item) => ({
+    id: item.id,
+    title: item.title,
+  }));
 
+export const getLeadershipItems = () =>
+  getCPT(
+    "leadershipItems",
+    `leadershipitemfields { role description }
+     featuredImage { node { sourceUrl altText mediaDetails { width height } } }`,
+    (item) => ({
+      id: item.id,
+      title: item.title,
+      role: item.leadershipitemfields?.role ?? "",
+      description: item.leadershipitemfields?.description ?? "",
+      image: item.featuredImage?.node ?? null,
+    }),
+  );
+export const getServicingItems = () =>
+  getCPT(
+    "servicingItems",
+    `servicingitemfields { servicingItemText servicingItemIcon }`,
+    (item, index) => ({
+      id: item.id,
+      number: String(index + 1).padStart(2, "0"),
+      title: item.title,
+      text: item.servicingitemfields?.servicingItemText ?? "",
+      icon: item.servicingitemfields?.servicingItemIcon ?? "globe",
+    }),
+  );
+export const getPartnerBenefits = () =>
+  getCPT(
+    "partnerBenefits",
+    `partnerbenefitfields { partnerBenefitText partnerBenefitIcon }`,
+    (item, index) => ({
+      id: item.id,
+      number: String(index + 1).padStart(2, "0"),
+      title: item.title,
+      text: item.partnerbenefitfields?.partnerBenefitText ?? "",
+      icon: item.partnerbenefitfields?.partnerBenefitIcon ?? "globe",
+    }),
+  );
 export async function getPageBySlug(slug) {
   const data = await fetchWP(
     `

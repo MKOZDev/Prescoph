@@ -3,17 +3,21 @@ import HistoryTimeline from "@/components/sections/HistoryTimeline";
 import FeatureGrid from "@/components/sections/FeatureGrid";
 import Headline from "@/components/ui/Headline";
 import Wrapper from "@/components/sections/layout/Wrapper";
+import LeadershipSection from "@/components/sections/LeadershipSection";
+
 import {
   getAboutUsPage,
   getHistoryItems,
   getValueItems,
+  getLeadershipItems,
 } from "@/lib/wordpress";
 
 export default async function AboutUsPage() {
-  const [page, historyItems, valueItems] = await Promise.all([
+  const [page, historyItems, valueItems, leadershipItems] = await Promise.all([
     getAboutUsPage(),
     getHistoryItems(),
     getValueItems(),
+    getLeadershipItems(),
   ]);
 
   return (
@@ -32,7 +36,11 @@ export default async function AboutUsPage() {
           />
         </Wrapper>
       </section>
-      <section className="py-16 max-sm:py-10">
+      <LeadershipSection
+        section={page?.leadershipsection}
+        items={leadershipItems}
+      />
+      <section className="pb-16 max-sm:pb-10">
         <Wrapper>
           <Headline
             eyebrow={page?.aboutUs?.valueseyebrow}

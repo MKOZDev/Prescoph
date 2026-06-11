@@ -23,7 +23,7 @@ export default async function PortfolioAcquisitionPage() {
       />
       <section className="pb-16 max-sm:pb-10">
         <Wrapper>
-          <FeatureGrid items={portfolioItems} cols={3} variant="dark" />
+          <FeatureGrid items={portfolioItems} cols={3} variant="steps" />
         </Wrapper>
       </section>
       <CtaBanner
@@ -31,7 +31,7 @@ export default async function PortfolioAcquisitionPage() {
         title={page?.ctaBanner?.ctabannertitle}
         description={page?.ctaBanner?.ctabannerdescription}
         cta2Label={page?.ctaBanner?.ctabannercta2label}
-        cta2Url="/for-financial-institutions/contact"
+        cta2Url="/for-financial-institutions/contact-acquisitions-team"
       />
     </main>
   );

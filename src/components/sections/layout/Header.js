@@ -303,6 +303,7 @@ export default function Header({ menuItems, logo }) {
                 variant="primary"
               />
             </div>
+
             <button
               className="xl:hidden p-2 text-[#1a2b4a] hover:text-[#001c71] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001c71] rounded-md"
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -310,11 +311,20 @@ export default function Header({ menuItems, logo }) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
             >
-              {mobileOpen ? (
-                <X size={22} aria-hidden="true" />
-              ) : (
-                <Menu size={22} aria-hidden="true" />
-              )}
+              <span
+                style={{
+                  display: "block",
+                  transition: "transform 0.3s ease, opacity 0.2s ease",
+                  transform: mobileOpen ? "rotate(90deg)" : "rotate(0deg)",
+                  opacity: mobileOpen ? 0.85 : 1,
+                }}
+              >
+                {mobileOpen ? (
+                  <X size={22} aria-hidden="true" />
+                ) : (
+                  <Menu size={22} aria-hidden="true" />
+                )}
+              </span>
             </button>
           </div>
         </div>

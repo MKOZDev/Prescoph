@@ -46,7 +46,7 @@ export default function ContactOffice({ data }) {
   if (!data) return null;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 border border-text/8 rounded-2xl overflow-hidden">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 border border-text/8 rounded-2xl overflow-hidden mb-16 max-sm:mb-10">
       <div className="flex flex-col gap-8 p-8 max-sm:p-6">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">

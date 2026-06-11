@@ -14,33 +14,46 @@ export async function POST(req) {
   const body = await req.json();
   const { formType, ...fields } = body;
 
-  const isIndividual = formType === "individual";
+  const to =
+    formType === "individual"
+      ? process.env.MAIL_TO_INDIVIDUAL
+      : formType === "acquisitions"
+        ? process.env.MAIL_TO_ACQUISITIONS
+        : process.env.MAIL_TO_GENERAL;
 
-  const to = isIndividual
-    ? process.env.MAIL_TO_INDIVIDUAL
-    : process.env.MAIL_TO_ACQUISITIONS;
+  const subject =
+    formType === "individual"
+      ? "For Individual Customers – Presco Philippines"
+      : formType === "acquisitions"
+        ? "For Financial Institutions – Presco Philippines"
+        : "General Enquiry – Presco Philippines";
 
-  const subject = isIndividual
-    ? "For Individual Customers – Presco Philippines"
-    : "For Financial Institutions – Presco Philippines";
-
-  const html = isIndividual
-    ? `
-      <h2>For Individual Customers</h2>
-      <p><strong>Full Name:</strong> ${fields.fullName}</p>
-      <p><strong>Mobile:</strong> ${fields.mobile}</p>
-      <p><strong>Email:</strong> ${fields.email}</p>
-      <p><strong>Account Reference:</strong> ${fields.accountRef || "N/A"}</p>
-      <p><strong>Message:</strong><br/>${fields.message}</p>
-    `
-    : `
-      <h2>For Financial Institutions</h2>
-      <p><strong>Institution/Company:</strong> ${fields.institution}</p>
-      <p><strong>Contact Person:</strong> ${fields.contactPerson}</p>
-      <p><strong>Email:</strong> ${fields.email}</p>
-      <p><strong>Portfolio Type:</strong> ${fields.portfolioType}</p>
-      <p><strong>Message:</strong><br/>${fields.message}</p>
-    `;
+  const html =
+    formType === "individual"
+      ? `
+        <h2>For Individual Customers</h2>
+        <p><strong>Full Name:</strong> ${fields.fullName}</p>
+        <p><strong>Mobile:</strong> ${fields.mobile}</p>
+        <p><strong>Email:</strong> ${fields.email}</p>
+        <p><strong>Account Reference:</strong> ${fields.accountRef || "N/A"}</p>
+        <p><strong>Message:</strong><br/>${fields.message}</p>
+      `
+      : formType === "acquisitions"
+        ? `
+        <h2>For Financial Institutions</h2>
+        <p><strong>Institution/Company:</strong> ${fields.institution}</p>
+        <p><strong>Contact Person:</strong> ${fields.contactPerson}</p>
+        <p><strong>Email:</strong> ${fields.email}</p>
+        <p><strong>Portfolio Type:</strong> ${fields.portfolioType}</p>
+        <p><strong>Message:</strong><br/>${fields.message}</p>
+      `
+        : `
+        <h2>General Enquiry</h2>
+        <p><strong>Full Name:</strong> ${fields.fullName}</p>
+        <p><strong>Email:</strong> ${fields.email}</p>
+        <p><strong>Subject:</strong> ${fields.subject}</p>
+        <p><strong>Message:</strong><br/>${fields.message}</p>
+      `;
 
   try {
     await transporter.sendMail({

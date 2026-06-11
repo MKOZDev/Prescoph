@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Plus, Minus } from "lucide-react";
 
-function FaqItem({ item, isOpen, onToggle }) {
+function FaqItem({ item, index, isOpen, onToggle }) {
   const contentRef = useRef(null);
   const [height, setHeight] = useState(0);
 
@@ -22,7 +22,9 @@ function FaqItem({ item, isOpen, onToggle }) {
         className="w-full flex items-center cursor-pointer justify-between px-6 py-5 text-left gap-4"
         aria-expanded={isOpen}
       >
-        <span className="text-md font-medium text-main">{item.question}</span>
+        <span className="text-md font-medium text-main">
+          {String(index + 1).padStart(2)}. {item.question}
+        </span>
         <div
           className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200 ${
             isOpen ? "bg-main" : "bg-secondary/15"
@@ -61,10 +63,11 @@ export default function FaqAccordion({ items }) {
 
   return (
     <div className="border border-secondary/15 rounded-2xl overflow-hidden">
-      {items.map((item) => (
+      {items.map((item, index) => (
         <FaqItem
           key={item.id}
           item={item}
+          index={index}
           isOpen={openId === item.id}
           onToggle={() => setOpenId(openId === item.id ? null : item.id)}
         />

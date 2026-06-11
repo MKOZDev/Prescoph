@@ -54,15 +54,14 @@ export default function PageHero({ eyebrow, title, description, pathname }) {
             <Headline eyebrow={eyebrow} title={title} />
           </motion.div>
           {description && (
-            <motion.p
-              className="text-base leading-relaxed text-text"
+            <motion.div
+              className="text-base leading-relaxed text-text [&_p]:mb-4 [&_p:last-child]:mb-0"
               initial="hidden"
               animate="visible"
               variants={fadeLeft}
               custom={0.2}
-            >
-              {description}
-            </motion.p>
+              dangerouslySetInnerHTML={{ __html: description }}
+            />
           )}
         </div>
       </Wrapper>
