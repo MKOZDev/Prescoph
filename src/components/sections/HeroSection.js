@@ -49,14 +49,13 @@ export default function HeroSection({ hero, trustBar, image }) {
         )}
 
         <motion.h1
-          className="max-w-2xl mx-auto text-center"
+          className="max-w-5xl mx-auto text-center"
           initial="hidden"
           animate="visible"
           variants={fadeUp}
           custom={0.1}
-        >
-          {hero.herotitle}
-        </motion.h1>
+          dangerouslySetInnerHTML={{ __html: hero.herotitle }}
+        />
 
         <motion.p
           className="text-xl text-text text-center max-w-2xl mx-auto max-sm:text-base"

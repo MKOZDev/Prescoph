@@ -51,7 +51,7 @@ export default function PageHero({ eyebrow, title, description, pathname }) {
             variants={fadeLeft}
             custom={0.1}
           >
-            <Headline eyebrow={eyebrow} title={title} />
+            <Headline hero eyebrow={eyebrow} title={title} />
           </motion.div>
           {description && (
             <motion.div

@@ -1,4 +1,11 @@
-export default function Headline({ eyebrow, title, className = "" }) {
+export default function Headline({
+  eyebrow,
+  title,
+  className = "",
+  hero = false,
+}) {
+  const Tag = hero ? "h1" : "h2";
+
   return (
     <div className={`mb-8 max-sm:mb-6 ${className}`}>
       <div className="flex items-center gap-2 mb-4">
@@ -7,7 +14,7 @@ export default function Headline({ eyebrow, title, className = "" }) {
           {eyebrow}
         </h3>
       </div>
-      <h2>{title}</h2>
+      <Tag>{title}</Tag>
     </div>
   );
 }
