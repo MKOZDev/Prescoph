@@ -13,7 +13,7 @@ export default function CreateValue({ data, items }) {
           title={data.createValueTitle}
           className="max-w-[760px]"
         />
-        <p className="text-xl text-text max-w-[760px] mt-[-20px] mb-12 max-sm:mb-10">
+        <p className="text-xl text-text max-w-[760px] mt-[-20px] mb-12 max-sm:mb-10 max-sm:mt-[-10px] max-sm:text-base">
           {data.createValueText}
         </p>
         <FeatureGrid items={items} cols={4} variant="steps" />

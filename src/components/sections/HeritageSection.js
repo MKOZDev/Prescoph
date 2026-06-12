@@ -30,7 +30,9 @@ export default function HeritageSection({ data }) {
           </div>
 
           <div>
-            {lead && <p className="mb-6 text-xl text-main">{lead}</p>}
+            {lead && (
+              <p className="mb-6 text-xl text-main max-sm:text-lg">{lead}</p>
+            )}
             <div className="space-y-4 text-text/80">
               {paragraphs.map((p, i) => (
                 <p key={i}>{p.trim()}</p>
