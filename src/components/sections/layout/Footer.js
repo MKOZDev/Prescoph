@@ -83,6 +83,7 @@ export default function Footer({ menuItems, logo, footerData }) {
                       footerData.footercertificate.node.mediaDetails.height
                     }
                     className="h-auto w-45 max-[1800px]:w-35 max-sm:w-30"
+                    unoptimized
                   />
                 </div>
               )}
@@ -105,7 +106,6 @@ export default function Footer({ menuItems, logo, footerData }) {
               width={224}
               height={30}
               className="w-full h-auto"
-              unoptimized
             />
           </Link>
         </div>
