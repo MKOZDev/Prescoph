@@ -50,7 +50,7 @@ export default function Footer({ menuItems, logo, footerData }) {
               )}
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
+            <div className="grid grid-cols-3 gap-8 max-[1800px]:grid-cols-4 max-[1000px]:grid-cols-2">
               {menuItems.map((group) => (
                 <div key={group.id} className="flex flex-col gap-4">
                   <p className="text-xs font-bold tracking-widest uppercase text-white">
@@ -70,6 +70,22 @@ export default function Footer({ menuItems, logo, footerData }) {
                   </ul>
                 </div>
               ))}
+              {footerData?.footercertificate && (
+                <div className="flex flex-col gap-4 absolute right-[3%] top-1/2 -translate-y-1/2 max-[1800px]:static max-[1800px]:translate-0">
+                  <Image
+                    src={footerData.footercertificate.node.sourceUrl}
+                    alt={
+                      footerData.footercertificate.node.altText ||
+                      "Presco Philippines"
+                    }
+                    width={footerData.footercertificate.node.mediaDetails.width}
+                    height={
+                      footerData.footercertificate.node.mediaDetails.height
+                    }
+                    className="h-auto w-45 max-[1800px]:w-35 max-sm:w-30"
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -89,6 +105,7 @@ export default function Footer({ menuItems, logo, footerData }) {
               width={224}
               height={30}
               className="w-full h-auto"
+              unoptimized
             />
           </Link>
         </div>

@@ -116,6 +116,7 @@ export async function getHomePageData() {
         footerSection {
           footerdescription footertagline
           footerlogo { node { sourceUrl altText mediaDetails { width height } } }
+          footercertificate { node { sourceUrl altText mediaDetails { width height } } }
         }
         heritageSection { label heading badgeYear badgeText lead content link }
       }
