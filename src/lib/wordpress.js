@@ -360,6 +360,52 @@ export const getPartnerBenefits = () =>
       icon: item.partnerbenefitfields?.partnerBenefitIcon ?? "globe",
     }),
   );
+export const getBusinessPartnerHowCanWeHelp = () =>
+  getCPT(
+    "allBusinessPartnerHowCanWeHelp",
+    `businessPartnerFields {
+      businessPartnerLink
+      businessPartnerImage {
+        node {
+          sourceUrl
+          altText
+        }
+      }
+    }`,
+    (item, index) => ({
+      id: item.id,
+      number: String(index + 1).padStart(2, "0"),
+      title: item.title,
+      link: item.businessPartnerFields?.businessPartnerLink ?? "",
+      image:
+        item.businessPartnerFields?.businessPartnerImage?.node?.sourceUrl ?? "",
+      imageAlt:
+        item.businessPartnerFields?.businessPartnerImage?.node?.altText ?? "",
+    }),
+  );
+export const getBusinessPartnerWhyPartnerWithUs = () =>
+  getCPT(
+    "allBusinessPartnerWhyPartnerWithUs",
+    `businessPartnerFields {
+      businessPartnerLink
+      businessPartnerImage {
+        node {
+          sourceUrl
+          altText
+        }
+      }
+    }`,
+    (item, index) => ({
+      id: item.id,
+      number: String(index + 1).padStart(2, "0"),
+      title: item.title,
+      link: item.businessPartnerFields?.businessPartnerLink ?? "",
+      image:
+        item.businessPartnerFields?.businessPartnerImage?.node?.sourceUrl ?? "",
+      imageAlt:
+        item.businessPartnerFields?.businessPartnerImage?.node?.altText ?? "",
+    }),
+  );
 export async function getPageBySlug(slug) {
   const data = await fetchWP(
     `

@@ -1,13 +1,27 @@
 import PageHero from "@/components/sections/layout/PageHero";
 import FeatureGrid from "@/components/sections/FeatureGrid";
 import Wrapper from "@/components/sections/layout/Wrapper";
-import { getWhyPartnerWithUsPage, getPartnerBenefits } from "@/lib/wordpress";
+import {
+  getWhyPartnerWithUsPage,
+  getPartnerBenefits,
+  getBusinessPartnerWhyPartnerWithUs,
+} from "@/lib/wordpress";
+import BusinessPartners from "@/components/sections/BusinessPartners";
 
 export default async function WhyPartnerWithUsPage() {
-  const [page, items] = await Promise.all([
+  const [page, items, partners] = await Promise.all([
     getWhyPartnerWithUsPage(),
     getPartnerBenefits(),
+    getBusinessPartnerWhyPartnerWithUs(),
   ]);
+  const partnerItems = partners.map((p) => ({
+    id: p.id,
+    title: p.title,
+    subtitle: p.category,
+    image: p.image,
+    imageAlt: p.imageAlt,
+    link: p.link,
+  }));
 
   return (
     <main>
@@ -22,6 +36,11 @@ export default async function WhyPartnerWithUsPage() {
           <FeatureGrid items={items} cols={3} variant="isdark" />
         </Wrapper>
       </section>
+      <BusinessPartners
+        eyebrow="Business Partners"
+        title="Working with trusted partners."
+        items={partnerItems}
+      />
     </main>
   );
 }

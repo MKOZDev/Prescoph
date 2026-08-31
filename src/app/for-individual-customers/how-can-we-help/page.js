@@ -5,17 +5,28 @@ import {
   getHowCanWeHelpPage,
   getHowCanWeHelpItems,
   getCommitmentItems,
+  getBusinessPartnerHowCanWeHelp,
 } from "@/lib/wordpress";
 import CtaBanner from "@/components/sections/CtaBanner";
 import CommitmentSection from "@/components/sections/CommitmentSection";
 import Headline from "@/components/ui/Headline";
+import BusinessPartners from "@/components/sections/BusinessPartners";
 
 export default async function HowCanWeHelpPage() {
-  const [page, items, commitmentItems] = await Promise.all([
+  const [page, items, commitmentItems, partners] = await Promise.all([
     getHowCanWeHelpPage(),
     getHowCanWeHelpItems(),
     getCommitmentItems(),
+    getBusinessPartnerHowCanWeHelp(),
   ]);
+  const partnerItems = partners.map((p) => ({
+    id: p.id,
+    title: p.title,
+    subtitle: p.category,
+    image: p.image,
+    imageAlt: p.imageAlt,
+    link: p.link,
+  }));
 
   return (
     <main>
@@ -46,6 +57,11 @@ export default async function HowCanWeHelpPage() {
         cta1Url="/for-individual-customers/contact"
         cta2Label={page?.ctaBanner?.ctabannercta2label}
         cta2Url="/for-individual-customers/faq"
+      />
+      <BusinessPartners
+        eyebrow="Business Partners"
+        title="Working with trusted partners."
+        items={partnerItems}
       />
     </main>
   );
