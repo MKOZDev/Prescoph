@@ -14,7 +14,7 @@ export default async function WhyPartnerWithUsPage() {
     getPartnerBenefits(),
     getBusinessPartnerWhyPartnerWithUs(),
   ]);
-  const partnerItems = partners.map((p) => ({
+  const partnerItemss = partners.map((p) => ({
     id: p.id,
     title: p.title,
     subtitle: p.category,
@@ -39,7 +39,7 @@ export default async function WhyPartnerWithUsPage() {
       <BusinessPartners
         eyebrow="Business Partners"
         title="Working with trusted partners."
-        items={partnerItems}
+        items={partnerItemss}
       />
     </main>
   );
