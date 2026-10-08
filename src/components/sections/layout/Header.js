@@ -127,7 +127,7 @@ export default function Header({ menuItems, logo }) {
                   width={logo.mediaDetails.width}
                   height={logo.mediaDetails.height}
                   className="h-10 w-auto"
-                  unoptimized
+                  preload
                 />
               ) : (
                 <span className="font-semibold text-[#001c71] text-lg">
